@@ -1,0 +1,15 @@
+[package]
+name = "craft-effects"
+description = "3-D effect geometry on kurbo paths: extrude and bevel, revolve, inflate and rotate, with lights, flat and gradient shading, cast shadows and back-to-front vector visibility. Carved from VectorCraft."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-pathops = { workspace = true }
+kurbo = { workspace = true }
