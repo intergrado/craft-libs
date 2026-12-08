@@ -269,6 +269,16 @@ tool-specific planar-map editing are left out, and the input limits are new; eac
 header names the VectorCraft file it comes from. crates/pathops/tests/common adapts the geometry
 helpers and proptest strategies of VectorCraft's vectorcraft-testkit crate (same revision).
 
+craft-effects
+The 3-D effect geometry in crates/effects is carved from VectorCraft, crates/three-d
+(vectorcraft-three-d), revision 4eff0e1c0a4b0fd05407ca7f4b4798c254e1260b.
+https://github.com/storytold/vectorcraft
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors. Licensed MIT OR Apache-2.0.
+Shapes go in and outlines come out as kurbo::BezPath, packaging folds and the physically based
+face material are left out, and each carved source file's header names the VectorCraft file it
+comes from. crates/effects/src/geom.rs copies the parts the solids use of the path model of this
+repository's crates/geom/src/path.rs at 91e416000a06d4bab34a2ad94e2de47a59b0a904.
+
 linesweeper
 
 linesweeper 0.5.0 (https://crates.io/crates/linesweeper/0.5.0), MIT OR Apache-2.0, is stored in

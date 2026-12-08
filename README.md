@@ -136,6 +136,10 @@ See the [release notes](CHANGELOG.md) for included functionality and known limit
 - [`craft-dwg`](crates/dwg/README.md): bounded byte-level DWG↔DXF conversion with diagnostics,
   capped output and an optional child-process worker; the `acadrust` dependency remains isolated
   behind bytes and is unavailable on wasm32 and FreeBSD/aarch64.
+- [`craft-effects`](crates/effects/README.md): 3-D effect geometry on `kurbo::BezPath`, carved from
+  VectorCraft's `crates/three-d`: extrude and bevel (five built-in cross-sections and custom ones), revolve,
+  inflate and rotate, with directional lights, vector shading, cast shadows, back-to-front visibility and
+  triangle meshes. Bounded, with an error for input past a bound or not finite. It draws nothing itself.
 - [`craft-ecproj-format`](crates/ecproj-format/README.md): the envelope of EffectCraft `.ecproj`
   project files: `savedBy`, the schema version and its check, and the file object with the
   project and its saved view as type parameters. The project model stays in EffectCraft.
