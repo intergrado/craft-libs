@@ -1,0 +1,196 @@
+{
+  "crate": "subsetter",
+  "version": "0.2.6",
+  "source": "https://crates.io/api/v1/crates/subsetter/0.2.6/download",
+  "upstream_commit": "c3f23c67bc0190587f639bda84dc0005ca3f54d5",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "upstream_sha256": "493624d760959a1570db621f3bd052f787c56587c86045fd240356e6c3713754",
+      "sha256": "b6dee77c072d340be650d97dc8a716043d52fd92a95a48217734743059443960"
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "upstream_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "upstream_sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "path": "NOTICE",
+      "upstream_sha256": "756e3179c6911701fb3fd41e5a364a7fe38360670955444aab40a0070a512c27",
+      "sha256": "756e3179c6911701fb3fd41e5a364a7fe38360670955444aab40a0070a512c27"
+    },
+    {
+      "path": "README.md",
+      "upstream_sha256": "fbf201d0cef897b58dc1361eaddb68e2b88729662fb892157cce7357e8ca1b50",
+      "sha256": "fbf201d0cef897b58dc1361eaddb68e2b88729662fb892157cce7357e8ca1b50"
+    },
+    {
+      "path": "rustfmt.toml",
+      "upstream_sha256": "02ed44fa483d79cb29e2030e990fa0a840ca4db57c2ce9935e10d1e85142718e",
+      "sha256": "02ed44fa483d79cb29e2030e990fa0a840ca4db57c2ce9935e10d1e85142718e"
+    },
+    {
+      "path": "src/cff/argstack.rs",
+      "upstream_sha256": "c45cfaad575bac300b72d66a541daff0929ca514514e149f22b75dc49c3fecd6",
+      "sha256": "c45cfaad575bac300b72d66a541daff0929ca514514e149f22b75dc49c3fecd6"
+    },
+    {
+      "path": "src/cff/charset.rs",
+      "upstream_sha256": "97560efe7b69911c426ca53a634888e1f5fb9b3bb59e64c0119ab1835c6c3b17",
+      "sha256": "97560efe7b69911c426ca53a634888e1f5fb9b3bb59e64c0119ab1835c6c3b17"
+    },
+    {
+      "path": "src/cff/charstring.rs",
+      "upstream_sha256": "d4048a8d6f02011859ac1b6251c2d91332741a9c56a5f18d725187d321c818ac",
+      "sha256": "d4048a8d6f02011859ac1b6251c2d91332741a9c56a5f18d725187d321c818ac"
+    },
+    {
+      "path": "src/cff/cid_font.rs",
+      "upstream_sha256": "fc8fe65a46b0ce73f8622b3df793ce1e4054f3e5525577db1ab288d3654c1fe5",
+      "sha256": "fc8fe65a46b0ce73f8622b3df793ce1e4054f3e5525577db1ab288d3654c1fe5"
+    },
+    {
+      "path": "src/cff/dict/font_dict.rs",
+      "upstream_sha256": "157ce76267b58484b244789416df5c4d17e603da611de2e3e4611b5a40edcc30",
+      "sha256": "157ce76267b58484b244789416df5c4d17e603da611de2e3e4611b5a40edcc30"
+    },
+    {
+      "path": "src/cff/dict/mod.rs",
+      "upstream_sha256": "41a6c4f7e1dcfbce00f6bb73b1e1b971a221a08049ff2382bd121c37f7b37216",
+      "sha256": "41a6c4f7e1dcfbce00f6bb73b1e1b971a221a08049ff2382bd121c37f7b37216"
+    },
+    {
+      "path": "src/cff/dict/private_dict.rs",
+      "upstream_sha256": "654379ade1304366fb666c161dbb0a875d16d3332ab2e47b95ff923c142b032d",
+      "sha256": "654379ade1304366fb666c161dbb0a875d16d3332ab2e47b95ff923c142b032d"
+    },
+    {
+      "path": "src/cff/dict/top_dict.rs",
+      "upstream_sha256": "2e5e3cec1391166936cc82a14d88c220de93fe0828d92e7232428150ab67341a",
+      "sha256": "2e5e3cec1391166936cc82a14d88c220de93fe0828d92e7232428150ab67341a"
+    },
+    {
+      "path": "src/cff/index.rs",
+      "upstream_sha256": "bdf6ff4f2ca6e5ddcf5729e9426ac1b2f45732a22a4c0c09abb8748b83ad487c",
+      "sha256": "bdf6ff4f2ca6e5ddcf5729e9426ac1b2f45732a22a4c0c09abb8748b83ad487c"
+    },
+    {
+      "path": "src/cff/mod.rs",
+      "upstream_sha256": "bbb1c58ed0a91ea349c0fbd4a81f4097b081643cd067e3643cc79fe385ea4540",
+      "sha256": "bbb1c58ed0a91ea349c0fbd4a81f4097b081643cd067e3643cc79fe385ea4540"
+    },
+    {
+      "path": "src/cff/number.rs",
+      "upstream_sha256": "b90ea627dd81bda1aebf59e516b1472a2e8462ae3c6b1ecce621fb80a00c890d",
+      "sha256": "b90ea627dd81bda1aebf59e516b1472a2e8462ae3c6b1ecce621fb80a00c890d"
+    },
+    {
+      "path": "src/cff/operator.rs",
+      "upstream_sha256": "fa3eaeafc9e1c19c28aee8cf93ae9fc644349d3911ccdd60b56d051694fb5ff5",
+      "sha256": "fa3eaeafc9e1c19c28aee8cf93ae9fc644349d3911ccdd60b56d051694fb5ff5"
+    },
+    {
+      "path": "src/cff/remapper.rs",
+      "upstream_sha256": "c5b27b26f82ff41d0b378fc3174e2a1a9856ce44cd09b68e178d4100931c0e4b",
+      "sha256": "c5b27b26f82ff41d0b378fc3174e2a1a9856ce44cd09b68e178d4100931c0e4b"
+    },
+    {
+      "path": "src/cff/sid_font.rs",
+      "upstream_sha256": "4b450cd28301c671001cc38d66459e57290ef06dc8ea6cac54e364ee6a87134a",
+      "sha256": "4b450cd28301c671001cc38d66459e57290ef06dc8ea6cac54e364ee6a87134a"
+    },
+    {
+      "path": "src/cff/subroutines.rs",
+      "upstream_sha256": "2fb89ebabebc71cff1f79c0260e16c4986b6ffc617c45034e6d905f7cc2a3ead",
+      "sha256": "2fb89ebabebc71cff1f79c0260e16c4986b6ffc617c45034e6d905f7cc2a3ead"
+    },
+    {
+      "path": "src/cff2.rs",
+      "upstream_sha256": "fbd46882e0877f39c2ffeb99dd8287dcdebb4970cf58991ea5c3ca2ad49fae4b",
+      "sha256": "fbd46882e0877f39c2ffeb99dd8287dcdebb4970cf58991ea5c3ca2ad49fae4b"
+    },
+    {
+      "path": "src/glyf.rs",
+      "upstream_sha256": "9c3713c2dc625b47c246bb14bd7a2c9ba078e64c547931a8df789ba327cb8ad0",
+      "sha256": "9c3713c2dc625b47c246bb14bd7a2c9ba078e64c547931a8df789ba327cb8ad0"
+    },
+    {
+      "path": "src/head.rs",
+      "upstream_sha256": "51a6555529c95717203d1201e3f5381df6f2bc7fe00fc77d51c091c33f622d82",
+      "sha256": "51a6555529c95717203d1201e3f5381df6f2bc7fe00fc77d51c091c33f622d82"
+    },
+    {
+      "path": "src/hmtx.rs",
+      "upstream_sha256": "11784c471cc3d3862976dc043a3d6233964e9d87914f56d3494056de376a529b",
+      "sha256": "11784c471cc3d3862976dc043a3d6233964e9d87914f56d3494056de376a529b"
+    },
+    {
+      "path": "src/interjector.rs",
+      "upstream_sha256": "f22308e588564d29addad832bca33dd63bc96e6a71676f344f8827a1b5fcfa97",
+      "sha256": "f22308e588564d29addad832bca33dd63bc96e6a71676f344f8827a1b5fcfa97"
+    },
+    {
+      "path": "src/lib.rs",
+      "upstream_sha256": "3560b769ae006b7af4252f4884e504eb847dfc2f1963c445827a27490ef7b1ca",
+      "sha256": "3560b769ae006b7af4252f4884e504eb847dfc2f1963c445827a27490ef7b1ca"
+    },
+    {
+      "path": "src/maxp.rs",
+      "upstream_sha256": "3ceca9f56c6350b098665afd226c6efe962c272aa8fac13ee7866a59795b9466",
+      "sha256": "3ceca9f56c6350b098665afd226c6efe962c272aa8fac13ee7866a59795b9466"
+    },
+    {
+      "path": "src/name.rs",
+      "upstream_sha256": "3d18618a2877c480c5ff598bbb0c70b46fbc47d9d8d53eb1ee544087b942d2ce",
+      "sha256": "3d18618a2877c480c5ff598bbb0c70b46fbc47d9d8d53eb1ee544087b942d2ce"
+    },
+    {
+      "path": "src/post.rs",
+      "upstream_sha256": "ed095f370041aaa2ff0105adf77788629a91f5e4c4abf0f791fba6cb73ed1352",
+      "sha256": "ed095f370041aaa2ff0105adf77788629a91f5e4c4abf0f791fba6cb73ed1352"
+    },
+    {
+      "path": "src/read.rs",
+      "upstream_sha256": "b192e61a028112429cfc1eac21aca2628af08ff7ae962d2127b6dd1959697b89",
+      "sha256": "b192e61a028112429cfc1eac21aca2628af08ff7ae962d2127b6dd1959697b89"
+    },
+    {
+      "path": "src/remapper.rs",
+      "upstream_sha256": "9b17e8a8affb25b1ecbc302127dd4a89e34d81fc8cd46c26451751254746c041",
+      "sha256": "9b17e8a8affb25b1ecbc302127dd4a89e34d81fc8cd46c26451751254746c041"
+    },
+    {
+      "path": "src/write.rs",
+      "upstream_sha256": "3126fb04ee76bb1b4c655e4843db25b4014ac44ef0165906d880c7ba7d4559a8",
+      "sha256": "3126fb04ee76bb1b4c655e4843db25b4014ac44ef0165906d880c7ba7d4559a8"
+    }
+  ],
+  "omitted_files": [
+    {
+      "path": ".cargo_vcs_info.json",
+      "upstream_sha256": "8d30a09d446021869a2b634769a92ce6ce1398c3498766ecdca06274a5d86a0a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "upstream_sha256": "3427bc727ad7bb09d970827433c57865c4d93a252444bac3c77cea105ec39d73"
+    },
+    {
+      "path": ".gitignore",
+      "upstream_sha256": "5da71a1cc6e4e36d8454ef98836aac38a4479654f192a9868d28a88711cf9ca5"
+    },
+    {
+      "path": "Cargo.lock",
+      "upstream_sha256": "64c0539be9eb24bff111398de0018c66e3f45d691889f5356e81cf4e239d154c"
+    },
+    {
+      "path": "Cargo.toml.orig",
+      "upstream_sha256": "1a3f4a2c7511a0031109974fc6447bb9eb53ab9fb096732a36bafb573f8d3cc5"
+    }
+  ],
+  "crate_sha256": "38803281d1c23166c5ebcb455439a5d2afe711cc909cf88af72448c297756ad6"
+}

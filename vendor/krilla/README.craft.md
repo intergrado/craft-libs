@@ -29,6 +29,7 @@ itself omits those texts. Its examples and four CC0 ICC profiles are retained wi
 | `patches/17-color-precision.patch` | Color precision | `graphics/{color,shading_function}.rs` |
 | `patches/18-subset-os2.patch` | Embedding permissions in TrueType subsets | `text/cid.rs` |
 | `patches/19-image-row-prediction.patch` | Sampled-image row prediction | `graphics/image.rs`, `stream.rs` |
+| `patches/20-skrifa-0.50.patch` | skrifa 0.50 | `Cargo.toml`, `text/glyph/svg.rs` |
 
 Each patch applies with `patch -p1` from this directory, in numeric order, to the pristine
 crate. `SOURCE.json` records, for every retained file, the upstream hash (`upstream_sha256`)
@@ -482,3 +483,16 @@ metadata for the original synthetic gradient, all sampled layouts/depths and mas
 raw fallback. JPEG DCT data and inversion remain unchanged by source review. The original #561 investigation is by OPUZZLES; no unpublished
 patch or historical measurement is used as new validation. Execution results are recorded by the
 consumer test run rather than inferred from this ledger.
+
+## 20: skrifa 0.50
+
+Krilla reads fonts with skrifa 0.50 (read-fonts 0.47) instead of 0.42 (read-fonts 0.39), the
+versions egui and an app's own text code use, so an app that also builds them links one copy of
+the font crates. Krilla's subsetter moves with it: `vendor/subsetter` is the crates.io subsetter
+0.2.6 on skrifa 0.50 and write-fonts 0.56 (see its `README.craft.md`).
+
+The only source change is the `SVG ` table's `glyph_data`, which read-fonts 0.47 returns as an
+`Option` where 0.39 returned a `Result<Option>`. `has_svg_data` keeps its answer (whether the
+font's `SVG ` table parses) and `draw_glyph` still draws nothing when the table or the glyph's
+document is missing or unreadable. Upstream made the same move in LaurenzV/krilla#506
+(`eaf38bbec45bee73dc46d1a843c421fb90d034eb`), together with changes this fork does not take.

@@ -7,7 +7,7 @@
     {
       "path": "Cargo.toml",
       "upstream_sha256": "edc07e480c43e421bf098371c01aba2ab66a2c97e0ec0bf03d513eabc074fa87",
-      "sha256": "edc07e480c43e421bf098371c01aba2ab66a2c97e0ec0bf03d513eabc074fa87"
+      "sha256": "48f5dca6b1622ed41585bb0867d942bdf625e4685ac09763bd75aca37e2b0c28"
     },
     {
       "path": "README.md",
@@ -362,7 +362,7 @@
     {
       "path": "src/text/glyph/svg.rs",
       "upstream_sha256": "67d0bc7e67db7685de44810fb4a0b6eca73b45a2d0a1b3aed88630bab3787894",
-      "sha256": "67d0bc7e67db7685de44810fb4a0b6eca73b45a2d0a1b3aed88630bab3787894"
+      "sha256": "03d6ccb0390e7646d2a3bbf20eb519e73451b25827a4febc19ff466f1808ffe8"
     },
     {
       "path": "src/text/group.rs",

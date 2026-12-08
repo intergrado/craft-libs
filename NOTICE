@@ -276,6 +276,11 @@ The writer adds no font files. Its four existing ICC profiles are retained under
 Krilla is vendored with the local patches in vendor/krilla/patches; see vendor/krilla/README.craft.md
 and vendor/krilla/SOURCE.json. Its upstream MIT/Apache-2.0 licences and CC0 profiles are unchanged.
 
+Krilla's font subsetter, subsetter 0.2.6 (https://github.com/typst/subsetter), MIT OR Apache-2.0, is
+stored in vendor/subsetter with its upstream licence files and NOTICE (which credits the code adapted
+from ttf-parser and others) and one manifest patch; see vendor/subsetter/README.craft.md and
+vendor/subsetter/SOURCE.json.
+
 Optional PDF reader
 
 Hayro 0.7.1, hayro-interpret 0.7.0, hayro-syntax 0.7.2, hayro-jbig2 0.3.0, hayro-cmap 0.1.0
