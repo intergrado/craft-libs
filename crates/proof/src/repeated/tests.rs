@@ -139,6 +139,8 @@ fn the_message_is_the_grammar_rules_message() {
         ("ru", "дом"),
         ("cs", "dům"),
         ("id", "rumah"),
+        ("gu-IN", "ઘર"),
+        ("hi-IN", "के"),
         ("es-ES", "casa"),
         ("es-MX", "casa"),
         ("fr-FR", "chat"),

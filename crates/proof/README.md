@@ -349,6 +349,8 @@ row of a language, and the constants of `craft_proof::rules` name the ids.
 | Russian | `repeated-word`, `space-before-punctuation`, `double-space`, `sentence-capital`, `missing-comma`, `doubled-punctuation` |
 | Czech | `repeated-word`, `space-before-punctuation`, `double-space` |
 | Indonesian | `repeated-word`, `space-before-punctuation`, `double-space` |
+| Gujarati | `repeated-word`, `space-before-punctuation`, `double-space` |
+| Hindi | `repeated-word`, `space-before-punctuation`, `double-space` |
 | Spanish (every Spanish) | `repeated-word`, `space-after-opening-mark`, `space-before-punctuation`, `double-space`, `opening-marks` |
 | French (every French locale) | `high-punctuation`, `guillemets`, `straight-quotes`, `repeated-word`, `sentence-capital`, `elision` |
 

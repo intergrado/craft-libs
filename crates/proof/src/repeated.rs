@@ -78,6 +78,8 @@ pub(crate) fn message(lang: ProofLang, word: &str) -> String {
         ProofLang::Ru => format!("Повтор слова: «{word}»"),
         ProofLang::Cs => format!("Opakované slovo: „{word}“"),
         ProofLang::Id => format!("Kata berulang: “{word}”"),
+        ProofLang::Gu => format!("પુનરાવર્તિત શબ્દ: “{word}”"),
+        ProofLang::Hi => format!("दोहराया गया शब्द: “{word}”"),
         _ => format!("Repeated word: \"{word}\""),
     }
 }

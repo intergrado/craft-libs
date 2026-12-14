@@ -4,6 +4,7 @@
 //! share this one copy.
 
 use crate::affix::AffixDict;
+use crate::rules::{DOUBLE_SPACE, REPEATED_WORD, SPACE_BEFORE_PUNCTUATION};
 use crate::{Issue, IssueKind, ProofLang, words};
 
 /// What the checks need to know about a script.
@@ -84,8 +85,8 @@ pub(crate) fn check(text: &str, rules: &Rules) -> Vec<Issue> {
     issues
 }
 
-fn issue(rules: &Rules, start: usize, end: usize, message: String, suggestions: Vec<String>) -> Issue {
-    Issue { start, end, kind: IssueKind::Grammar, message, suggestions, lang: rules.lang }
+fn issue(rules: &Rules, rule: &'static str, start: usize, end: usize, message: String, suggestions: Vec<String>) -> Issue {
+    Issue { start, end, kind: IssueKind::Grammar, message, suggestions, lang: rules.lang, rule: Some(rule) }
 }
 
 fn repeated_words(text: &str, ws: &[(usize, usize)], rules: &Rules, v: &mut Vec<Issue>) {
@@ -100,7 +101,7 @@ fn repeated_words(text: &str, ws: &[(usize, usize)], rules: &Rules, v: &mut Vec<
             // `જલ્` U+200D `દી` twice is the same intentional repeat.
             && (rules.flag_repeat)(&w0.replace(crate::indic::is_joiner, ""))
         {
-            v.push(issue(rules, *a0, *b1, format!("{}: “{w1}”", rules.repeated_word), vec![w0.to_string()]));
+            v.push(issue(rules, REPEATED_WORD, *a0, *b1, format!("{}: “{w1}”", rules.repeated_word), vec![w0.to_string()]));
         }
     }
 }
@@ -129,10 +130,10 @@ fn spaces(text: &str, rules: &Rules, v: &mut Vec<Issue>) {
                 _ => false,
             };
         if flag {
-            v.push(issue(rules, i, i + 1 + p.len_utf8(), rules.space_before_punctuation.into(), vec![p.to_string()]));
+            v.push(issue(rules, SPACE_BEFORE_PUNCTUATION, i, i + 1 + p.len_utf8(), rules.space_before_punctuation.into(), vec![p.to_string()]));
         }
     }
     for run in crate::space_runs(text) {
-        v.push(issue(rules, run.start, run.end, rules.double_space.into(), vec![" ".into()]));
+        v.push(issue(rules, DOUBLE_SPACE, run.start, run.end, rules.double_space.into(), vec![" ".into()]));
     }
 }

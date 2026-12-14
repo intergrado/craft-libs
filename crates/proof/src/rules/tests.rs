@@ -25,6 +25,8 @@ fn samples() -> Vec<(&'static str, &'static str, Vec<&'static str>)> {
         ("ru", "Russian", vec!["дом дом", "дом ,", "а  б", "Он ушёл. он вернулся.", "Я знаю что он придёт.", "да,, нет"]),
         ("cs", "Czech", vec!["dům dům", "dům ,", "a  b"]),
         ("id", "Indonesian", vec!["rumah rumah", "rumah ,", "a  b"]),
+        ("gu-IN", "Gujarati", vec!["ઘર ઘર", "ઘર ,", "ઘર  જ"]),
+        ("hi-IN", "Hindi", vec!["के के", "घर ,", "घर  में"]),
         ("es-ES", "Spanish", vec!["casa casa", "¿ Vienes?", "casa ,", "a  b", "Vienes mañana?"]),
         ("fr-FR", "French", vec!["Bonjour!", "«Bonjour»", "\"bonjour tout le monde\"", "le le chat", "Il part. il revient.", "le arbre"]),
     ]
@@ -89,6 +91,8 @@ fn the_rule_ids_are_stable() {
         ("ru", &["repeated-word", "space-before-punctuation", "double-space", "sentence-capital", "missing-comma", "doubled-punctuation"]),
         ("cs", &["repeated-word", "space-before-punctuation", "double-space"]),
         ("id", &["repeated-word", "space-before-punctuation", "double-space"]),
+        ("gu", &["repeated-word", "space-before-punctuation", "double-space"]),
+        ("hi", &["repeated-word", "space-before-punctuation", "double-space"]),
         ("es", &["repeated-word", "space-after-opening-mark", "space-before-punctuation", "double-space", "opening-marks"]),
         ("es-MX", &["repeated-word", "space-after-opening-mark", "space-before-punctuation", "double-space", "opening-marks"]),
         ("es-419", &["repeated-word", "space-after-opening-mark", "space-before-punctuation", "double-space", "opening-marks"]),
@@ -146,6 +150,8 @@ fn the_readme_lists_the_rule_ids_of_each_language() {
         ("Russian", "ru"),
         ("Czech", "cs"),
         ("Indonesian", "id"),
+        ("Gujarati", "gu"),
+        ("Hindi", "hi"),
         ("Spanish", "es-ES"),
         ("French", "fr-FR"),
     ] {
