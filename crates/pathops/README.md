@@ -82,6 +82,7 @@ pub use kurbo::{Cap, Join};
 pub fn offset_path(path: &PathData, delta: f64, join: Join, miter_limit: f64) -> PathData; // delta < 0 insets
 pub fn try_offset_path(path: &PathData, delta: f64, join: Join, miter_limit: f64) -> Result<PathData, PathOpsError>;
 pub fn outline_stroke(path: &PathData, width: f64, cap: Cap, join: Join, miter_limit: f64) -> PathData;
+pub fn try_outline_stroke(path: &PathData, width: f64, cap: Cap, join: Join, miter_limit: f64) -> Result<PathData, PathOpsError>;
 ```
 
 `outline_stroke` passes the path to `kurbo::stroke` and then normalizes the result, which removes the overlaps at joins. `offset_path` computes `fill ∪ stroke(2|d|)` for a positive offset and `fill − stroke(2|d|)` for a negative one.
@@ -108,7 +109,8 @@ Every boolean, Pathfinder operation, region map and normalization goes through o
 rather than answering with part of the art missing. The others have no error to return: `boolean`, `normalize` and
 `area` answer an empty path or 0, and `unite_all` leaves a refused input out of the union, or answers an empty path
 when the inputs together are refused. `pathfinder` and `pathfinder_with` answer no shapes;
-`try_pathfinder_checked` tells that refusal from an empty result.
+`try_pathfinder_checked` tells that refusal from an empty result. `outline_stroke` answers an empty path, and
+`try_outline_stroke` tells why.
 
 - `NonFinite`: a coordinate is NaN or infinite.
 - `Degenerate`: the coordinates are so large that the sweep's tolerance would pass one unit (`MAX_SWEEP_EPS`), so
