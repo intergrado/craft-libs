@@ -56,6 +56,8 @@ pub const UN_APOSTROPHE_FEMININE: &str = "un-apostrophe-feminine";
 pub const COMMA_BEFORE_CONJUNCTION: &str = "comma-before-conjunction";
 /// Turkish: a comma after a conjunction that takes none.
 pub const COMMA_AFTER_CONJUNCTION: &str = "comma-after-conjunction";
+/// Gujarati: a vowel letter typed in parts (`અ` + `ા` for `આ`).
+pub const VOWEL_LETTER_IN_PARTS: &str = "vowel-letter-in-parts";
 
 const ENGLISH: &[&str] = &[REPEATED_WORD, A_AN, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE, SENTENCE_CAPITAL];
 const POLISH: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE, SENTENCE_CAPITAL, MISSING_COMMA, WE_ZE, DOUBLED_PUNCTUATION];
@@ -78,7 +80,8 @@ const TURKISH: &[&str] =
 const RUSSIAN: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE, SENTENCE_CAPITAL, MISSING_COMMA, DOUBLED_PUNCTUATION];
 const CZECH: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE];
 const INDONESIAN: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE];
-const GUJARATI_AND_HINDI: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE];
+const GUJARATI: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE, VOWEL_LETTER_IN_PARTS];
+const HINDI: &[&str] = &[REPEATED_WORD, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE];
 const SPANISH: &[&str] = &[REPEATED_WORD, SPACE_AFTER_OPENING_MARK, SPACE_BEFORE_PUNCTUATION, DOUBLE_SPACE, OPENING_MARKS];
 const FRENCH: &[&str] = &[HIGH_PUNCTUATION, GUILLEMETS, STRAIGHT_QUOTES, REPEATED_WORD, SENTENCE_CAPITAL, ELISION];
 
@@ -108,7 +111,8 @@ pub fn grammar_rules(lang: ProofLang) -> &'static [&'static str] {
         ProofLang::Ru => RUSSIAN,
         ProofLang::Cs => CZECH,
         ProofLang::Id => INDONESIAN,
-        ProofLang::Gu | ProofLang::Hi => GUJARATI_AND_HINDI,
+        ProofLang::Gu => GUJARATI,
+        ProofLang::Hi => HINDI,
         _ => &[],
     }
 }

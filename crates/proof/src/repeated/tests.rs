@@ -139,7 +139,7 @@ fn the_message_is_the_grammar_rules_message() {
         ("ru", "дом"),
         ("cs", "dům"),
         ("id", "rumah"),
-        ("gu-IN", "ઘર"),
+        ("gu-IN", "છે"),
         ("hi-IN", "के"),
         ("es-ES", "casa"),
         ("es-MX", "casa"),

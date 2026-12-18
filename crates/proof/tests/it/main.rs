@@ -7,3 +7,10 @@ mod affix_compatibility;
 mod features;
 mod french_dictionary;
 mod french_packs;
+mod liturgical_latin;
+
+/// Held by each test that sets the packs folder, which is shared by the whole process.
+fn packs_lock() -> std::sync::MutexGuard<'static, ()> {
+    static PACKS: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    PACKS.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
