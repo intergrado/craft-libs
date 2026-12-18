@@ -30,6 +30,7 @@ itself omits those texts. Its examples and four CC0 ICC profiles are retained wi
 | `patches/18-subset-os2.patch` | Embedding permissions in TrueType subsets | `text/cid.rs` |
 | `patches/19-image-row-prediction.patch` | Sampled-image row prediction | `graphics/image.rs`, `stream.rs` |
 | `patches/20-skrifa-0.50.patch` | skrifa 0.50 | `Cargo.toml`, `text/glyph/svg.rs` |
+| `patches/21-base64-0.23.patch` | base64 0.23 without SIMD | `Cargo.toml` |
 
 Each patch applies with `patch -p1` from this directory, in numeric order, to the pristine
 crate. `SOURCE.json` records, for every retained file, the upstream hash (`upstream_sha256`)
@@ -496,3 +497,10 @@ The only source change is the `SVG ` table's `glyph_data`, which read-fonts 0.47
 font's `SVG ` table parses) and `draw_glyph` still draws nothing when the table or the glyph's
 document is missing or unreadable. Upstream made the same move in LaurenzV/krilla#506
 (`eaf38bbec45bee73dc46d1a843c421fb90d034eb`), together with changes this fork does not take.
+
+## 21: base64 0.23 without SIMD
+
+Krilla takes base64 0.23 instead of 0.22, the version the rest of this workspace and its consumers use, so a
+consumer links one copy of it. It takes it without the default features and with `std` only: base64 0.23 turns on
+`simd-unsafe` by default, which decodes with `unsafe` SIMD code, and Krilla only encodes 16-byte hashes. No source
+change: `base64::engine::general_purpose::STANDARD.encode` is the same call, and it gives the same text.
