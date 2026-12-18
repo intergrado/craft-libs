@@ -3839,7 +3839,6 @@ version = "0.1.0"
 dependencies = [
  "aes 0.9.4",
  "bytemuck",
- "chrono",
  "craft-stream-codecs",
  "craft-svg",
  "craft-testkit",
@@ -3848,6 +3847,7 @@ dependencies = [
  "hayro-cmap",
  "hayro-interpret",
  "hayro-syntax",
+ "jiff",
  "js-sys",
  "krilla",
  "krilla-svg",

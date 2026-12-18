@@ -1108,22 +1108,22 @@ pub fn pdf_date(unix_secs: i64) -> String {
 }
 
 /// Days since 1970-01-01 → proleptic Gregorian (year, month, day). Total for any `i64` count:
-/// dates past `NaiveDate`'s ±262143-year range keep their proleptic Gregorian year instead of
-/// falling back to the epoch.
+/// dates past jiff's -9999..=9999 years keep their proleptic Gregorian year instead of falling
+/// back to the epoch.
 ///
-/// The Gregorian calendar repeats every 400 years (146_097 days), so chrono converts the day
-/// within one cycle and whole cycles go back into the year (an `i128` so the extremes can't
-/// overflow), keeping chrono as the only calendar logic. 1970-01-01 is `num_days_from_ce` 719_163.
+/// The Gregorian calendar repeats every 400 years (146_097 days), so jiff converts the day
+/// within one cycle (a date from 1970 to 2369) and whole cycles go back into the year (an `i128`
+/// so the extremes can't overflow), keeping jiff as the only calendar logic.
 pub fn civil_from_days(days: i64) -> (i64, u32, u32) {
-    use chrono::Datelike;
     let (cycles, rest) = (days.div_euclid(146_097), days.rem_euclid(146_097));
-    // `rest + 719_163` is 719_163..865_259, always a valid CE day.
-    match i32::try_from(rest + 719_163).ok().and_then(chrono::NaiveDate::from_num_days_from_ce_opt) {
-        Some(d) => {
+    // `rest` is 0..146_097 days after 1970-01-01, always a date jiff holds.
+    match jiff::Span::new().try_days(rest).and_then(|span| jiff::civil::Date::constant(1970, 1, 1).checked_add(span)) {
+        Ok(d) => {
             let y = i128::from(d.year()) + i128::from(cycles) * 400;
-            (i64::try_from(y).unwrap_or(if y < 0 { i64::MIN } else { i64::MAX }), d.month(), d.day())
+            let (month, day) = (u32::try_from(d.month()).unwrap_or(1), u32::try_from(d.day()).unwrap_or(1));
+            (i64::try_from(y).unwrap_or(if y < 0 { i64::MIN } else { i64::MAX }), month, day)
         }
-        None => (1970, 1, 1), // unreachable
+        Err(_) => (1970, 1, 1), // unreachable
     }
 }
 
@@ -1520,7 +1520,7 @@ mod tests {
         assert_eq!(pdf_date(-1), "D:19691231235959Z");
         // Years past 9999 keep the plain zero-padded year (no `+`), as the hand-rolled code did.
         assert_eq!(pdf_date(253_402_300_800), "D:100000101000000Z");
-        // Past chrono's ±262143-year range the proleptic Gregorian date is kept, not the epoch.
+        // Past jiff's -9999..=9999 years the proleptic Gregorian date is kept, not the epoch.
         // Pinned to the old hand-rolled output (which had no year clamp — a negative year keeps
         // its sign, exactly as before).
         assert_eq!(pdf_date(10_000_000_000_000), "D:3188570520174640Z");
