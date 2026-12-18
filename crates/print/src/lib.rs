@@ -445,6 +445,62 @@ fn lp_args_for(job: &Job, apple: bool) -> Vec<String> {
     a
 }
 
+/// Points per inch and per millimetre, for [`PWG_SIZES`].
+const IN: f64 = 72.0;
+const MM: f64 = 72.0 / 25.4;
+
+/// Sheet sizes CUPS knows by their PWG 5101.1 self-describing name: the name, then the shorter
+/// and the longer side and the points per unit of the name.
+const PWG_SIZES: &[(&str, f64, f64, f64)] = &[
+    ("na_letter_8.5x11in", 8.5, 11.0, IN),
+    ("na_legal_8.5x14in", 8.5, 14.0, IN),
+    ("na_ledger_11x17in", 11.0, 17.0, IN),
+    ("na_executive_7.25x10.5in", 7.25, 10.5, IN),
+    ("na_invoice_5.5x8.5in", 5.5, 8.5, IN),
+    ("na_number-10_4.125x9.5in", 4.125, 9.5, IN),
+    ("iso_a0_841x1189mm", 841.0, 1189.0, MM),
+    ("iso_a1_594x841mm", 594.0, 841.0, MM),
+    ("iso_a2_420x594mm", 420.0, 594.0, MM),
+    ("iso_a3_297x420mm", 297.0, 420.0, MM),
+    ("iso_a4_210x297mm", 210.0, 297.0, MM),
+    ("iso_a5_148x210mm", 148.0, 210.0, MM),
+    ("iso_a6_105x148mm", 105.0, 148.0, MM),
+    ("iso_b4_250x353mm", 250.0, 353.0, MM),
+    ("iso_b5_176x250mm", 176.0, 250.0, MM),
+    ("jis_b4_257x364mm", 257.0, 364.0, MM),
+    ("jis_b5_182x257mm", 182.0, 257.0, MM),
+    ("iso_c5_162x229mm", 162.0, 229.0, MM),
+    ("iso_dl_110x220mm", 110.0, 220.0, MM),
+];
+
+/// How far, in points, a sheet's sides may be from a size in [`PWG_SIZES`] and still be that size.
+const SIZE_TOLERANCE: f64 = 1.0;
+
+/// The CUPS `media` value (`lp -o media=…`) for a sheet `width` by `height` points: the PWG 5101.1
+/// self-describing name of a known size in either orientation (`na_letter_8.5x11in`,
+/// `iso_a4_210x297mm`), else a custom size in points, the shorter side first (`Custom.300x400`).
+/// `None` for a size that is not finite and positive.
+///
+/// Put it in [`Job::options`] under the key `media`. Without it CUPS prints on the queue's default
+/// paper, so a Letter sheet sent to a queue that defaults to A4 comes out on A4, cut. A queue that
+/// lists its own names for the sizes (`cups::media_catalog` on Unix) takes those as well.
+pub fn media_for_size(width: f64, height: f64) -> Option<String> {
+    if !(width.is_finite() && height.is_finite() && width > 0.0 && height > 0.0) {
+        return None;
+    }
+    let (short, long) = if width <= height { (width, height) } else { (height, width) };
+    let near = |side: f64, size: f64| (side - size).abs() <= SIZE_TOLERANCE;
+    if let Some((name, ..)) = PWG_SIZES.iter().find(|(_, a, b, unit)| near(short, a * unit) && near(long, b * unit)) {
+        return Some((*name).to_string());
+    }
+    // Hundredths of a point, without trailing zeros: `300`, `595.28`.
+    let points = |v: f64| {
+        let text = format!("{v:.2}");
+        text.trim_end_matches('0').trim_end_matches('.').to_string()
+    };
+    Some(format!("Custom.{}x{}", points(short), points(long))).filter(|value| is_ppd_keyword(value))
+}
+
 /// One of the printer driver's job options (a PPD `OpenUI` entry), such as the paper tray.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PrinterOption {

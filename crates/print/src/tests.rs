@@ -236,6 +236,39 @@ fn a_job_naming_no_tray_asks_macos_for_auto_select() {
 }
 
 #[trial]
+fn a_job_names_its_paper_to_cups() {
+    // Without `media` CUPS prints on the queue's default paper: a Letter sheet on a queue that
+    // defaults to A4 came out on A4, cut.
+    let args = |width: f64, height: f64, apple: bool| {
+        let media = media_for_size(width, height).expect("a size");
+        let job = Job { options: vec![("media".into(), media)], ..Job::default() };
+        spool::lp_args_for(&job, apple).join(" ")
+    };
+    for apple in [false, true] {
+        let letter = args(612.0, 792.0, apple);
+        assert!(letter.contains("-o print-scaling=none -o media=na_letter_8.5x11in"), "{letter}");
+        let a4 = args(595.276, 841.89, apple);
+        assert!(a4.contains("-o media=iso_a4_210x297mm"), "{a4}");
+        let custom = args(300.0, 400.5, apple);
+        assert!(custom.contains("-o media=Custom.300x400.5"), "{custom}");
+    }
+    // A known size in landscape is the same paper; a custom size is sent shorter side first.
+    assert_eq!(media_for_size(792.0, 612.0).as_deref(), Some("na_letter_8.5x11in"));
+    assert_eq!(media_for_size(841.89, 595.276).as_deref(), Some("iso_a4_210x297mm"));
+    assert_eq!(media_for_size(400.5, 300.0).as_deref(), Some("Custom.300x400.5"));
+    assert_eq!(media_for_size(595.2755905511812, 700.0).as_deref(), Some("Custom.595.28x700"));
+    // Within a point of a known size is that size; further away is a custom size.
+    assert_eq!(media_for_size(612.9, 791.2).as_deref(), Some("na_letter_8.5x11in"));
+    assert_eq!(media_for_size(614.0, 792.0).as_deref(), Some("Custom.614x792"));
+    assert_eq!(media_for_size(612.0, 1008.0).as_deref(), Some("na_legal_8.5x14in"));
+    assert_eq!(media_for_size(297.0 * 72.0 / 25.4, 420.0 * 72.0 / 25.4).as_deref(), Some("iso_a3_297x420mm"));
+    // No paper has no size, and a size too long to be an option is not sent.
+    for (width, height) in [(0.0, 792.0), (-612.0, 792.0), (f64::NAN, 792.0), (612.0, f64::INFINITY), (1e70, 1e70)] {
+        assert_eq!(media_for_size(width, height), None, "{width} x {height}");
+    }
+}
+
+#[trial]
 fn macos_offers_auto_select_where_the_driver_would_pick_its_default_tray() {
     // The Fiery PPD's own default tray is AutoSelect; its trays are AutoSelect, ManualFeed, Tray2.
     let options = || spool::parse_ppd(&spool::ppd_text(FIERY_PPD));
