@@ -113,6 +113,8 @@ pub use craft_dxf as dxf;
 pub use craft_ease as ease;
 #[cfg(feature = "ecproj-format")]
 pub use craft_ecproj_format as ecproj_format;
+#[cfg(feature = "effects")]
+pub use craft_effects as effects;
 #[cfg(feature = "elf")]
 pub use craft_elf as elf;
 #[cfg(feature = "embroidery")]

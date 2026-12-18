@@ -244,6 +244,7 @@ craft-stream-codecs = { path = "crates/stream-codecs" }
 craft-testkit = { path = "crates/testkit" }
 craft-geom = { path = "crates/geom" }
 craft-pathops = { path = "crates/pathops" }
+craft-effects = { path = "crates/effects" }
 craft-trace = { path = "crates/trace" }
 craft-text = { path = "crates/text" }
 craft-tcraft = { path = "crates/tcraft" }

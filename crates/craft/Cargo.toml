@@ -257,6 +257,7 @@ craft-preview-policy = { workspace = true, optional = true }
 craft-font-features = { workspace = true, optional = true }
 craft-insv = { workspace = true, optional = true }
 craft-font-info = { workspace = true, optional = true }
+craft-effects = { workspace = true, optional = true }
 
 [features]
 ui = [
@@ -489,6 +490,8 @@ ease = ["dep:craft-ease"]
 ease-serde = ["ease", "craft-ease/serde"]
 
 ecproj-format = ["dep:craft-ecproj-format"]
+
+effects = ["dep:craft-effects"]
 
 elf = ["dep:craft-elf"]
 elf-serde = ["elf", "craft-elf/serde"]

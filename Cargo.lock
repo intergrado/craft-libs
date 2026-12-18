@@ -1766,6 +1766,7 @@ dependencies = [
  "craft-dxf",
  "craft-ease",
  "craft-ecproj-format",
+ "craft-effects",
  "craft-elf",
  "craft-embroidery",
  "craft-eps",
@@ -2645,6 +2646,15 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "craft-effects"
+version = "0.1.0"
+dependencies = [
+ "craft-geom",
+ "craft-pathops",
+ "kurbo",
 ]
 
 [[package]]
